@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Data - documented in data/README.md, not committed
+data/raw/*.csv
+data/processed/
+
+# Model artifact IS committed (1.1 MB) so the repo is clone-and-run:
+# `docker build` and the API both work without downloading the dataset first.
+# Regenerate with `python -m carbon_predictor.train`.
+
+# Training side-effects
+catboost_info/
+
+# Pre-migration source, kept locally for reference only
+legacy/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

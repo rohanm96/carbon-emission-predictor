@@ -1,0 +1,18 @@
+10-FOLD CROSS-VALIDATED MODEL COMPARISON  (shuffle=True, seed=0)
+data: 10000 rows x 44 features   |   scaling fitted inside each fold
+
+model                 MAE (mean+/-sd) RMSE (mean+/-sd)   R2 (mean+/-sd)     fit s
+----------------------------------------------------------------------------------
+CatBoost               64.42 +/- 1.84    88.79 +/- 2.78    0.9924 +/-0.0005       2.1
+XGBoost               105.67 +/- 3.07   142.40 +/- 5.91    0.9804 +/-0.0014       0.1
+Linear Regression     176.23 +/- 3.93   263.26 +/- 5.80    0.9329 +/-0.0034       0.0
+SVR (linear)          177.83 +/- 4.56   273.23 +/- 7.79    0.9278 +/-0.0036       1.6
+Random Forest         225.54 +/- 7.76   296.82 +/-10.20    0.9147 +/-0.0060       8.0
+Decision Tree         308.61 +/- 8.11   411.28 +/-14.77    0.8363 +/-0.0110       0.1
+
+PAIRED TEST  CatBoost (best) vs XGBoost (runner-up), n=10 folds
+  mean MAE advantage : 41.257
+  95% CI             : [38.989, 43.526]
+  paired t-test      : t=41.139, p=0.00000
+  Wilcoxon           : W=0.0, p=0.00195
+  verdict            : SIGNIFICANT at 0.05

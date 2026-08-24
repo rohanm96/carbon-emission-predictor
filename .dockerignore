@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.git/
+.github/
+.pytest_cache/
+.ruff_cache/
+legacy/
+data/
+reports/
+notebooks/
+tests/
+docs/
+train_cv.py
+*.md
+

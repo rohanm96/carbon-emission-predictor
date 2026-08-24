@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Emission Calculator</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Candara Light', 'Microsoft JhengHei', sans-serif; background: #c8e6c8; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 20px auto; background: #f3fdf3; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,.1); }
+        h1 { text-align: center; color: #333; font-weight: 600; }
+        h2 { text-align: center; color: #666; font-weight: 400; font-size: 1.5em; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        label { font-weight: bold; color: #555; }
+        input, select, button { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 20px; }
+        button { background: #28a745; color: #fff; border: none; cursor: pointer; }
+        button:hover { background: #218838; }
+        .full-width { grid-column: span 2; }
+        #result { margin-top: 20px; text-align: center; font-size: 1.2em; color: #333; font-weight: bold; }
+        .output-high { color: #c0392b; }
+        .output-low { color: #218838; }
+        .error { margin-top: 20px; padding: 12px; border-radius: 6px; background: #fdecea; color: #a4342a; text-align: center; }
+        .checkbox-container { display: flex; align-items: center; margin-bottom: 10px; }
+        .checkbox-container input { margin-right: 10px; width: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Carbon Emission Calculator</h1>
+        <h2>Estimate your monthly carbon footprint</h2><br>
+
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <form action="{{ url_for('predict_form') }}" method="post" id="carbonForm">
+
+            <label for="Vehicle Type">Vehicle Type:</label>
+            <select id="Vehicle Type" name="Vehicle Type" class="form-control" required>
+                <option value="walk/bicycle">Walk/Bicycle</option>
+                <option value="public">Public transport</option>
+                <option value="lpg">LPG</option>
+                <option value="electric">Electric</option>
+                <option value="petrol">Petrol</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="diesel">Diesel</option>
+            </select>
+
+            <label for="Vehicle Monthly Distance Km">Vehicle Monthly Distance (km):</label>
+            <input type="number" min="0" id="Vehicle Monthly Distance Km" name="Vehicle Monthly Distance Km" class="form-control" required>
+
+            <label for="Body Type">Body weight:</label>
+            <select id="Body Type" name="Body Type" class="form-control" required>
+                <option value="underweight">Underweight</option>
+                <option value="normal">Normal</option>
+                <option value="overweight">Overweight</option>
+                <option value="obese">Obese</option>
+            </select>
+
+            <label for="Sex">Sex:</label>
+            <select id="Sex" name="Sex" class="form-control" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <label for="Diet">Diet:</label>
+            <select id="Diet" name="Diet" class="form-control" required>
+                <option value="pescatarian">Pescatarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="omnivore">Omnivore</option>
+                <option value="vegetarian">Vegetarian</option>
+            </select>
+
+            <label for="How Often Shower">How often do you shower?</label>
+            <select id="How Often Shower" name="How Often Shower" class="form-control" required>
+                <option value="daily">Daily</option>
+                <option value="twice a day">Twice a day</option>
+                <option value="less">Less</option>
+                <option value="more">More</option>
+            </select>
+
+            <label for="Heating Energy Source">Primary energy source:</label>
+            <select id="Heating Energy Source" name="Heating Energy Source" class="form-control" required>
+                <option value="electricity">Electricity</option>
+                <option value="coal">Coal</option>
+                <option value="wood">Wood</option>
+                <option value="natural gas">Natural Gas</option>
+            </select>
+
+            <label for="Social Activity">How often do you take part in social activities?</label>
+            <select id="Social Activity" name="Social Activity" class="form-control" required>
+                <option value="never">Never</option>
+                <option value="often">Often</option>
+                <option value="sometimes">Sometimes</option>
+            </select>
+
+            <label for="Monthly Grocery Bill">Monthly Grocery Bill (INR):</label>
+            <input type="number" min="0" id="Monthly Grocery Bill" name="Monthly Grocery Bill" class="form-control" required>
+
+            <label for="Frequency of Traveling by Air">Frequency of air travel:</label>
+            <select id="Frequency of Traveling by Air" name="Frequency of Traveling by Air" class="form-control" required>
+                <option value="very frequent">Very Frequent</option>
+                <option value="frequent">Frequent</option>
+                <option value="rarely">Rarely</option>
+                <option value="never">Never</option>
+            </select>
+
+            <label for="Waste Bag Size">Waste Bag Size:</label>
+            <select id="Waste Bag Size" name="Waste Bag Size" class="form-control" required>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+                <option value="extra large">Extra Large</option>
+            </select>
+
+            <label for="Waste Bag Weekly Count">Waste bags used weekly:</label>
+            <input type="number" min="0" id="Waste Bag Weekly Count" name="Waste Bag Weekly Count" class="form-control" required>
+
+            <label for="How Long TV PC Daily Hour">Hours on TV/PC per day:</label>
+            <input type="number" min="0" id="How Long TV PC Daily Hour" name="How Long TV PC Daily Hour" class="form-control" required>
+
+            <label for="How Long Internet Daily Hour">Hours on the internet per day:</label>
+            <input type="number" min="0" id="How Long Internet Daily Hour" name="How Long Internet Daily Hour" class="form-control" required>
+
+            <label for="How Many New Clothes Monthly">New clothes bought monthly:</label>
+            <input type="number" min="0" id="How Many New Clothes Monthly" name="How Many New Clothes Monthly" class="form-control" required>
+
+            <label for="Energy efficiency">Do you consider energy efficiency when buying?</label>
+            <select id="Energy efficiency" name="Energy efficiency" class="form-control" required>
+                <option value="Yes">Yes</option>
+                <option value="Sometimes">Sometimes</option>
+                <option value="No">No</option>
+            </select>
+
+            <div class="form-group">
+                <label>Recycling:</label>
+                <div class="checkbox-container"><label for="recyclingPaper">Paper</label><input type="checkbox" id="recyclingPaper" name="recycling" value="paper"></div>
+                <div class="checkbox-container"><label for="recyclingPlastic">Plastic</label><input type="checkbox" id="recyclingPlastic" name="recycling" value="plastic"></div>
+                <div class="checkbox-container"><label for="recyclingMetal">Metal</label><input type="checkbox" id="recyclingMetal" name="recycling" value="metal"></div>
+                <div class="checkbox-container"><label for="recyclingGlass">Glass</label><input type="checkbox" id="recyclingGlass" name="recycling" value="glass"></div>
+            </div>
+
+            <div class="form-group">
+                <label>How do you usually cook?</label>
+                <div class="checkbox-container"><label for="cookingStove">Stove</label><input type="checkbox" id="cookingStove" name="cookingWith" value="stove"></div>
+                <div class="checkbox-container"><label for="cookingOven">Oven</label><input type="checkbox" id="cookingOven" name="cookingWith" value="oven"></div>
+                <div class="checkbox-container"><label for="cookingMicrowave">Microwave</label><input type="checkbox" id="cookingMicrowave" name="cookingWith" value="microwave"></div>
+                <div class="checkbox-container"><label for="cookingGrill">Grill</label><input type="checkbox" id="cookingGrill" name="cookingWith" value="grill"></div>
+                <div class="checkbox-container"><label for="cookingAirfryer">Airfryer</label><input type="checkbox" id="cookingAirfryer" name="cookingWith" value="airfryer"></div>
+            </div>
+
+            <button type="submit" class="btn btn-success full-width">Predict my Carbon Footprint</button>
+        </form>
+
+        <div id="result">
+            {% if prediction %}
+                <p>Predicted Carbon Emission:
+                   <span class="{% if prediction > global_avg %}output-high{% else %}output-low{% endif %}">{{ prediction }} kg CO2e / month</span></p>
+                <p>Reference average: {{ global_avg }} kg CO2e / month</p>
+                {% if prediction > global_avg %}
+                    <p>Above the reference average. Consider more eco-friendly habits.</p>
+                {% else %}
+                    <p>Below the reference average. Good work maintaining eco-friendly habits.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+

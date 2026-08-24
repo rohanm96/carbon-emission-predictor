@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8.0
+ruff>=0.6
+scipy>=1.13
+xgboost>=2.0
+
